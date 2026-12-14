@@ -12,7 +12,11 @@ vim.diagnostic.config {
   update_in_insert = true,
   underline = true,
   severity_sort = true,
-  jump = { float = true },
+  jump = {
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float { bufnr = bufnr, scope = 'cursor', focus = false }
+    end,
+  },
   float = {
     focusable = true,
     style = 'minimal',
